@@ -40,7 +40,8 @@ static bool feature_applies(const struct feature *feature, const struct host_ctx
     case FEATURE_BOX64:
         return ctx->box64;
     case FEATURE_GPU_COMPAT:
-        return ctx->opts->gpu_compat != FEATURE_OFF;
+        return ctx->opts->gpu_compat != FEATURE_OFF &&
+               ctx->display == DISPLAY_WAYLAND;
     case FEATURE_WAYLAND:
         return ctx->display == DISPLAY_WAYLAND;
     }
@@ -77,7 +78,7 @@ static const struct feature features[] = {
     {
         .name = "gpu",
         .flag = CFG_GPU,
-        .condition = FEATURE_ALWAYS,
+        .condition = FEATURE_WAYLAND,
         .host_add_env = feature_gpu_host_add_env,
         .host_add_qemu_options = feature_gpu_host_add_qemu_options,
         .guest_setup = feature_gpu_guest_setup,
